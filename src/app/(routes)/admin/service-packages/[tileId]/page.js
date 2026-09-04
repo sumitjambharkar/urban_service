@@ -317,14 +317,14 @@ const AdminServicePackagesPage = () => {
           <input
             className={inputFieldClass}
             type="text"
-            placeholder="Phone (e.g. 7021595850)"
+            placeholder="Phone (e.g. 8097489471)"
             value={form.phone}
             onChange={(e) => setForm({ ...form, phone: e.target.value })}
           />
           <input
             className={inputFieldClass}
             type="text"
-            placeholder="Whatsapp number (e.g. 917021595850)"
+            placeholder="Whatsapp number (e.g. 918097489471)"
             value={form.whatsapp}
             onChange={(e) => setForm({ ...form, whatsapp: e.target.value })}
           />

@@ -171,11 +171,11 @@ function Navbar() {
           </div>
         ) : null}
         <a
-          href="tel:+917021595850"
+          href="tel:+918097489471"
           className="inline-flex items-center gap-2 rounded-full bg-navy px-[22px] py-[11px] text-sm font-bold text-white no-underline transition-colors duration-200 hover:bg-gold-dark max-lg:rounded-full max-lg:p-3"
         >
           <CallIcon fontSize="small" className="!text-[18px]" />
-          <span className="max-lg:hidden">+91 7021595850</span>
+          <span className="max-lg:hidden">+91 8097489471</span>
         </a>
         <ul className="hidden max-sm:z-50 max-sm:block">
           <div style={{cursor:"pointer"}} onClick={toggleDrawer} className="text-navy">

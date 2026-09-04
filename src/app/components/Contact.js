@@ -81,7 +81,7 @@ const Contact = () => {
             <CallIcon className="!text-[26px] text-gold" />
             <h3 className="text-base text-white">Phone</h3>
             <span className="text-sm text-white/85">
-              <a href="tel:+917021595850" className="text-sm text-white/85 no-underline">+91 7021595850</a>
+              <a href="tel:+918097489471" className="text-sm text-white/85 no-underline">+91 8097489471</a>
             </span>
           </div>
           <div className={contactBoxClass}>

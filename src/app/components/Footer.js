@@ -69,7 +69,7 @@ const Footer = () => {
           <h6 className={footerHeadingClass}>Get In Touch</h6>
           <ul className="flex flex-col gap-3">
             <li className="list-none text-sm">
-              Phone: <Link href="tel:+917021595850" className={footerLinkClass}>+91 7021595850</Link>
+              Phone: <Link href="tel:+918097489471" className={footerLinkClass}>+91 8097489471</Link>
             </li>
             <li className="list-none text-sm">
               Email: <Link href="mailto:support@chandelite.in" className={footerLinkClass}>support@chandelite.in</Link>

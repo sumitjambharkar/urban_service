@@ -22,7 +22,7 @@ const Header = () => {
         </li>
         <CallIcon className={infoIconClass} />
         <li className="list-none">
-          <a href="tel:+917021595850" className={infoLinkClass}>+91 7021595850</a>
+          <a href="tel:+918097489471" className={infoLinkClass}>+91 8097489471</a>
         </li>
       </div>
       {/* <div className="flex flex-wrap items-center justify-center gap-x-2.5">

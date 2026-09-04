@@ -70,7 +70,7 @@ const About = () => {
           ))}
         </div>
         <div>
-          <a className={btnLargeClass} href="https://api.whatsapp.com/send?phone=917021595850">Get Quote</a>
+          <a className={btnLargeClass} href="https://api.whatsapp.com/send?phone=918097489471">Get Quote</a>
         </div>
       </div>
     </div>

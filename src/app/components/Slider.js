@@ -28,8 +28,8 @@ const Slider = () => {
           <Link className={btnLargeClass} href="/service">
             Get A Free Quote
           </Link>
-          <a className={btnOutlineClass} href="tel:+917021595850">
-            Call +91 7021595850
+          <a className={btnOutlineClass} href="tel:+918097489471">
+            Call +91 8097489471
           </a>
         </div>
         <div className="mt-10 flex flex-wrap gap-[22px]">

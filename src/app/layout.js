@@ -53,7 +53,7 @@ const localBusinessJsonLd = {
   name: SITE_NAME,
   image: `${SITE_URL}/icon.svg`,
   url: SITE_URL,
-  telephone: "+91-7021595850",
+  telephone: "+91-8097489471",
   email: "support@chandelite.in",
   address: {
     "@type": "PostalAddress",
