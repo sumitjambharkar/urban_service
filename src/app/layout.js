@@ -85,7 +85,7 @@ export default function RootLayout({ children }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
       />
 
-      <script async src="https://www.googletagmanager.com/gtag/js?id=G-HPXHH3B1BZ"></script>
+      {/* <script async src="https://www.googletagmanager.com/gtag/js?id=G-HPXHH3B1BZ"></script>
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -95,7 +95,7 @@ export default function RootLayout({ children }) {
               gtag('config', 'G-HPXHH3B1BZ');
             `,
           }}
-        />
+        /> */}
       </head>
       <body className={`${inter.variable} ${playfair.variable} ${inter.className} min-h-full flex flex-col font-body text-ink bg-white`}>
         <Header />
