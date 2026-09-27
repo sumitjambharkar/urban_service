@@ -77,7 +77,7 @@ export default function RootLayout({ children }) {
 
 
 
-      <meta name="google-site-verification" content="H51ghbt3Cv1komaELnRrkuUxrigBjWq8AQIqmDs_xZ4" />
+      <meta name="google-site-verification" content="X7yFe5Jo1Woml3-5WQrYaTyK3Is5tCk-GGJ1PSshpDU" />
       <link rel="icon" href="/icon.svg" sizes="any" />
 
       <script
