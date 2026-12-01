@@ -1,14 +1,14 @@
-import Service from '@/app/components/Service'
+import Service from "@/app/components/Service";
+import { getSettings } from "@/libs/settings";
+import { staticPageMetadata } from "@/libs/seoMeta";
 
-export const metadata = {
-  title: "Services | Sustainable Cleaning Solutions by Chandelite",
-  description: "Explore Chandelite's professional cleaning, painting and home services, combining eco-friendly techniques and sustainable practices to ensure spotless spaces and a healthier environment.",
+export const revalidate = 60;
+
+export async function generateMetadata() {
+  return staticPageMetadata("services", "/services");
 }
 
-export const revalidate = 60
-
-const page = () => {
-  return <Service />
+export default async function Page() {
+  const { home } = await getSettings();
+  return <Service title={home.servicesTitle} />;
 }
-
-export default page

@@ -1,79 +1,76 @@
 import connectDatabase from "@/libs/database";
 import Blog from "@/model/Blog";
 import Service from "@/model/Service";
+import Page from "@/model/Page";
+import Category from "@/model/Category";
 import ServiceTile from "@/model/ServiceTile";
 import ServicePackage from "@/model/ServicePackage";
-import { SITE_URL } from "@/libs/seo";
+import { publicFilter } from "@/model/contentFields";
+import { getSettings, absoluteUrl } from "@/libs/settings";
+
+export const revalidate = 3600;
 
 const staticRoutes = [
-  { path: "", priority: 1, changeFrequency: "weekly" },
-  { path: "/about", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/services", priority: 0.9, changeFrequency: "monthly" },
-  { path: "/service", priority: 0.7, changeFrequency: "weekly" },
-  { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
-  { path: "/gallery", priority: 0.6, changeFrequency: "monthly" },
-  { path: "/contact", priority: 0.6, changeFrequency: "yearly" },
+  { path: "", key: "home", priority: 1, changeFrequency: "weekly" },
+  { path: "/about", key: "about", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/services", key: "services", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/service", key: "service", priority: 0.7, changeFrequency: "weekly" },
+  { path: "/blog", key: "blog", priority: 0.7, changeFrequency: "weekly" },
+  { path: "/gallery", key: "gallery", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/contact", key: "contact", priority: 0.6, changeFrequency: "yearly" },
 ];
 
 export default async function sitemap() {
+  const settings = await getSettings();
+  const url = (p) => absoluteUrl(settings, p) || p;
+  if (settings.seo.siteIndexable === false) return [];
+
   try {
     await connectDatabase();
+    const live = { ...publicFilter(), noindex: { $ne: true } };
+    const pick = "slug updatedAt";
 
-    const [blogs, services, tiles, packages] = await Promise.all([
-      Blog.find().select("slug updatedAt").lean(),
-      Service.find().select("slug updatedAt").lean(),
+    const [blogs, services, pages, cats, tiles, packages] = await Promise.all([
+      settings.seo.sitemapPosts ? Blog.find(live).select(pick).lean() : [],
+      settings.seo.sitemapServices ? Service.find(live).select(pick).lean() : [],
+      settings.seo.sitemapPages ? Page.find(live).select(pick).lean() : [],
+      Category.find().select("slug type updatedAt").lean(),
       ServiceTile.find({ status: { $ne: "inactive" } }).select("href updatedAt").lean(),
       ServicePackage.find({ status: { $ne: "inactive" } }).select("serviceTileId slug updatedAt").lean(),
     ]);
 
-    const staticEntries = staticRoutes.map(({ path, priority, changeFrequency }) => ({
-      url: `${SITE_URL}${path}`,
-      lastModified: new Date(),
-      changeFrequency,
-      priority,
-    }));
+    const when = (d) => (d?.updatedAt ? new Date(d.updatedAt) : new Date());
 
-    const blogEntries = blogs
-      .filter((blog) => blog.slug)
-      .map((blog) => ({
-        url: `${SITE_URL}/blog/${blog.slug}`,
-        lastModified: blog.updatedAt ? new Date(blog.updatedAt) : new Date(),
-        changeFrequency: "monthly",
-        priority: 0.6,
-      }));
+    const staticEntries = staticRoutes
+      .filter((r) => !settings.seo.pages?.[r.key]?.noindex)
+      .map(({ path, priority, changeFrequency }) => ({ url: url(path) || url("/"), lastModified: new Date(), changeFrequency, priority }));
 
-    const serviceEntries = services
-      .filter((service) => service.slug)
-      .map((service) => ({
-        url: `${SITE_URL}/service/${service.slug}`,
-        lastModified: service.updatedAt ? new Date(service.updatedAt) : new Date(),
-        changeFrequency: "monthly",
-        priority: 0.6,
-      }));
+    const mk = (docs, base, priority) =>
+      docs.filter((d) => d.slug).map((d) => ({ url: url(`${base}/${d.slug}`), lastModified: when(d), changeFrequency: "monthly", priority }));
 
-    const tilesById = new Map(tiles.map((tile) => [tile._id.toString(), tile]));
+    const catEntries = cats
+      .filter((c) => (c.type === "services" ? settings.seo.sitemapServices : settings.seo.sitemapPosts))
+      .map((c) => ({ url: url(`${c.type === "services" ? "/service" : "/blog"}/category/${c.slug}`), lastModified: when(c), changeFrequency: "weekly", priority: 0.4 }));
 
-    const categoryEntries = tiles
-      .filter((tile) => tile.href)
-      .map((tile) => ({
-        url: `${SITE_URL}/${tile.href}`,
-        lastModified: tile.updatedAt ? new Date(tile.updatedAt) : new Date(),
-        changeFrequency: "monthly",
-        priority: 0.8,
-      }));
-
+    const tilesById = new Map(tiles.map((t) => [t._id.toString(), t]));
+    const tileEntries = tiles
+      .filter((t) => t.href)
+      .map((t) => ({ url: url(`/${t.href}`), lastModified: when(t), changeFrequency: "monthly", priority: 0.8 }));
     const packageEntries = packages
-      .filter((pkg) => pkg.slug && tilesById.has(pkg.serviceTileId.toString()))
-      .map((pkg) => ({
-        url: `${SITE_URL}/${tilesById.get(pkg.serviceTileId.toString()).href}/${pkg.slug}`,
-        lastModified: pkg.updatedAt ? new Date(pkg.updatedAt) : new Date(),
-        changeFrequency: "monthly",
-        priority: 0.7,
-      }));
+      .filter((p) => p.slug && tilesById.has(p.serviceTileId.toString()))
+      .map((p) => ({ url: url(`/${tilesById.get(p.serviceTileId.toString()).href}/${p.slug}`), lastModified: when(p), changeFrequency: "monthly", priority: 0.7 }));
 
-    return [...staticEntries, ...blogEntries, ...serviceEntries, ...categoryEntries, ...packageEntries];
+    return [
+      ...staticEntries,
+      ...mk(pages, "", 0.7),
+      ...mk(blogs, "/blog", 0.6),
+      ...mk(services, "/service", 0.6),
+      ...catEntries,
+      ...tileEntries,
+      ...packageEntries,
+    ];
   } catch (error) {
     console.error("Error generating sitemap:", error);
-    return [{ url: SITE_URL, lastModified: new Date() }];
+    return [{ url: url("/"), lastModified: new Date() }];
   }
 }

@@ -1,3 +1,30 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Defaults for the admin-controlled theme (overridden per site from Admin > Appearance) */
+:root {
+  --gold: 201 162 77; --gold-dark: 169 129 47; --gold-light: 230 205 141;
+  --navy: 15 30 53; --navy-2: 22 41 74; --navy-deep: 10 21 38; --cream: 250 248 243;
+  --shadow-s: 0 2px 10px rgba(15, 30, 53, 0.08);
+  --shadow-m: 0 14px 34px rgba(15, 30, 53, 0.12);
+  --shadow-l: 0 26px 60px rgba(15, 30, 53, 0.2);
+  --r: 1; --section-y: 64px; --container: 1180px; --svc-cols: 4;
+}
+
+/* Styling for rich-text content created in the admin editor */
+.cms-content { line-height: 1.75; color: #1c2333; }
+.cms-content h1, .cms-content h2, .cms-content h3, .cms-content h4 { font-weight: 700; color: #0f1e35; margin: 1.4em 0 0.5em; line-height: 1.25; }
+.cms-content h1 { font-size: 2rem; }
+.cms-content h2 { font-size: 1.6rem; }
+.cms-content h3 { font-size: 1.3rem; }
+.cms-content h4 { font-size: 1.1rem; }
+.cms-content p { margin: 0 0 1em; }
+.cms-content ul { list-style: disc; padding-left: 1.5em; margin: 0 0 1em; }
+.cms-content ol { list-style: decimal; padding-left: 1.5em; margin: 0 0 1em; }
+.cms-content a { color: #a9812f; text-decoration: underline; }
+.cms-content img { max-width: 100%; height: auto; border-radius: 12px; margin: 1em 0; }
+.cms-content blockquote { border-left: 4px solid #c9a24d; padding: 0.25em 1em; margin: 1em 0; color: #5c6470; background: #faf8f3; }
+.cms-content table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+.cms-content th, .cms-content td { border: 1px solid #e7e2d6; padding: 8px 10px; text-align: left; }
+.cms-content iframe { max-width: 100%; }

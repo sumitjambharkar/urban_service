@@ -1,25 +1,54 @@
-import { NextResponse } from 'next/server'
- 
-export function middleware(request) {
-  const path = request.nextUrl.pathname
+import { NextResponse } from "next/server";
 
-  const publicPath = path === "/login"
+// ---- Redirect manager: rules live in the DB, cached here for 60s per instance
+let cache = { at: 0, map: new Map() };
+const TTL = 60 * 1000;
 
-  const token = request.cookies.get('refreshToken')?.value || ""
+async function getRedirects(origin) {
+  if (Date.now() - cache.at < TTL) return cache.map;
+  try {
+    const res = await fetch(`${origin}/api/redirects/match`, { cache: "no-store" });
+    const list = res.ok ? await res.json() : [];
+    cache = { at: Date.now(), map: new Map(list.map((r) => [r.from, r])) };
+  } catch (e) {
+    cache = { at: Date.now() - TTL + 5000, map: cache.map }; // retry soon
+  }
+  return cache.map;
+}
+
+export async function middleware(request) {
+  const path = request.nextUrl.pathname;
+  const isAdminArea = path === "/admin" || path.startsWith("/admin/");
+
+  // Public pages: apply admin-defined redirects
+  if (!isAdminArea && path !== "/login") {
+    const rules = await getRedirects(request.nextUrl.origin);
+    const key = path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
+    const rule = rules.get(key);
+    if (rule) {
+      const target = /^https?:\/\//i.test(rule.to) ? rule.to : new URL(rule.to, request.url).toString();
+      return NextResponse.redirect(target, rule.type === 302 ? 302 : 301);
+    }
+    return NextResponse.next();
+  }
+
+  // Admin area + login: gate on the refresh-token cookie
+  const publicPath = path === "/login";
+  const token = request.cookies.get("refreshToken")?.value || "";
 
   if (publicPath && token) {
-    const redirectTo = request.nextUrl.searchParams.get('redirect') || '/service-upload'
-    return NextResponse.redirect(new URL(redirectTo, request.url))
+    const redirectTo = request.nextUrl.searchParams.get("redirect") || "/admin";
+    return NextResponse.redirect(new URL(redirectTo, request.url));
   }
-  if (!publicPath&& !token) {
-    const loginUrl = new URL('/login', request.url)
-    loginUrl.searchParams.set('redirect', path)
-    return NextResponse.redirect(loginUrl)
+  if (!publicPath && !token) {
+    const loginUrl = new URL("/login", request.url);
+    loginUrl.searchParams.set("redirect", path);
+    return NextResponse.redirect(loginUrl);
   }
+  return NextResponse.next();
 }
-
 
 export const config = {
-  matcher: ['/service-upload','/login','/blog-upload','/admin','/admin/:path*'
-  ]
-}
+  // everything except API routes, Next internals and files with an extension
+  matcher: ["/((?!api|_next|.*\\..*).*)"],
+};

@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    "./src/app/**/*.{js,jsx}",
+    "./src/**/*.{js,jsx}",
   ],
   theme: {
     screens: {
@@ -18,35 +18,38 @@ module.exports = {
     },
     extend: {
       colors: {
-        gold: "#c9a24d",
-        "gold-dark": "#a9812f",
-        "gold-light": "#e6cd8d",
-        navy: "#0f1e35",
-        "navy-2": "#16294a",
-        "navy-deep": "#0a1526",
+        gold: "rgb(var(--gold) / <alpha-value>)",
+        "gold-dark": "rgb(var(--gold-dark) / <alpha-value>)",
+        "gold-light": "rgb(var(--gold-light) / <alpha-value>)",
+        navy: "rgb(var(--navy) / <alpha-value>)",
+        "navy-2": "rgb(var(--navy-2) / <alpha-value>)",
+        "navy-deep": "rgb(var(--navy-deep) / <alpha-value>)",
         ink: "#1c2333",
         "ink-soft": "#5c6470",
-        cream: "#faf8f3",
+        cream: "rgb(var(--cream) / <alpha-value>)",
         border: "#e7e2d6",
         danger: "#d64545",
         success: "#2e8b57",
       },
       borderRadius: {
-        s: "10px",
-        m: "16px",
-        l: "24px",
+        s: "calc(10px * var(--r))",
+        m: "calc(16px * var(--r))",
+        l: "calc(24px * var(--r))",
+        xl: "calc(12px * var(--r))",
+        "2xl": "calc(16px * var(--r))",
+        "3xl": "calc(24px * var(--r))",
       },
       boxShadow: {
-        s: "0 2px 10px rgba(15, 30, 53, 0.08)",
-        m: "0 14px 34px rgba(15, 30, 53, 0.12)",
-        l: "0 26px 60px rgba(15, 30, 53, 0.2)",
+        s: "var(--shadow-s)",
+        m: "var(--shadow-m)",
+        l: "var(--shadow-l)",
       },
       maxWidth: {
-        container: "1180px",
+        container: "var(--container)",
       },
       fontFamily: {
-        body: ["var(--font-body)", "Inter", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
-        heading: ["var(--font-heading)", "Georgia", "serif"],
+        body: ["var(--ff-body)", "Inter", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+        heading: ["var(--ff-heading)", "Georgia", "serif"],
       },
     },
   },

@@ -12,8 +12,11 @@ if (!MONGODB_URI || !ADMIN_EMAIL || !ADMIN_PASSWORD) {
 
 const userSchema = new mongoose.Schema(
     {
+        name: String,
         email: String,
         password: String,
+        role: String,
+        active: Boolean,
     },
     { timestamps: true }
 );
@@ -29,10 +32,12 @@ const run = async () => {
 
     if (existing) {
         existing.password = hashedPassword;
+        existing.role = "admin";
+        existing.active = true;
         await existing.save();
         console.log(`Admin user updated: ${ADMIN_EMAIL}`);
     } else {
-        await User.create({ email: ADMIN_EMAIL, password: hashedPassword });
+        await User.create({ name: "Admin", email: ADMIN_EMAIL, password: hashedPassword, role: "admin", active: true });
         console.log(`Admin user created: ${ADMIN_EMAIL}`);
     }
 

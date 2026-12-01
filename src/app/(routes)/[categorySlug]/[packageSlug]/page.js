@@ -79,14 +79,10 @@ const PackagePage = async ({ params }) => {
             <div className={actionsWrapperClass}>
               <div className={actionsRowClass}>
                 {pkg.phone && (
-                  <button className={addToCartClass}>
-                    <a href={`tel:${pkg.phone}`}>Call Now</a>
-                  </button>
+                  <a className={addToCartClass} href={`tel:${pkg.phone}`}>Call Now</a>
                 )}
                 {pkg.whatsapp && (
-                  <button className={addToCartClass}>
-                    <a href={`https://api.whatsapp.com/send?phone=${pkg.whatsapp}`}>Contact Us</a>
-                  </button>
+                  <a className={addToCartClass} href={`https://api.whatsapp.com/send?phone=${pkg.whatsapp}`}>Contact Us</a>
                 )}
               </div>
             </div>

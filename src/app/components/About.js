@@ -1,7 +1,8 @@
 import React from 'react'
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline'
+import SectionTitle, { SECTION_BG } from './SectionTitle'
+import { getSettings } from '@/libs/settings'
 import {
-  sectionTitleClass,
   aboutClass,
   aboutImgWrapClass,
   aboutImgFrameClass,
@@ -19,48 +20,31 @@ import {
   btnLargeClass,
 } from '../uiClasses'
 
-const features = [
-  "Eco-friendly cleaning methods",
-  "Skilled & background-verified staff",
-  "Transparent, affordable pricing",
-  "Serving customers since 2018",
-]
-
 const bodyPClass = "mb-3 text-base leading-[1.7] text-ink-soft"
 
-const About = () => {
+const About = async ({ about }) => {
+  const { appearance } = await getSettings()
+  const opt = appearance.sections.about
   return (
-   <>
-    <h4 className={sectionTitleClass}>About Us</h4>
-    <div className={aboutClass}>
+   <div className={SECTION_BG[opt.bg] || SECTION_BG.white}>
+    <SectionTitle align={opt.align}>{about.title}</SectionTitle>
+    <div className={`${aboutClass} ${opt.imageSide === "right" ? "flex-row-reverse" : ""}`}>
       <div className={aboutImgWrapClass}>
         <div className={aboutImgFrameClass}></div>
-        <img src="https://p.w3layouts.com/demos_new/template_demo/20-03-2021/cleanfreshly-liberty-demo_Free/1414300734/web/assets/images/ab1.jpg" alt="Chandelite cleaning team at work" className={aboutImgInnerClass} />
+        <img src={about.image} alt={about.imageAlt || about.heading} className={aboutImgInnerClass} />
       </div>
       <div className={aboutLeftClass}>
         <div className={aboutSubTitleRowClass}>
           <span className={aboutSubTitleRuleClass}></span>
-          <span className={subTitleClass}>Who We Are</span>
+          <span className={subTitleClass}>{about.eyebrow}</span>
         </div>
-        <h3 className={hnyTitleClass}>Professional Cleaning, Painting &amp; Home Services</h3>
-        <p className={aboutLeadPClass}>
-          Chandelite is a professional home services company delivering all-round
-          cleaning, painting and interior solutions across India at honest prices.
-          The customer is the king, and we are the servant.
-        </p>
-        <p className={bodyPClass}>
-          Our goal has been to establish new benchmarks for quality in the home
-          services sector from the beginning. At every turn, we strive to go
-          above and beyond what our customers expect.
-        </p>
-        <p className={bodyPClass}>
-          Since we started in 2018, we have consistently provided excellent
-          service. Achieving quality at a low cost is challenging, but we
-          succeeded &mdash; and our team of skilled, dedicated professionals is
-          committed to delivering the best results, every time.
-        </p>
+        <h3 className={hnyTitleClass}>{about.heading}</h3>
+        <p className={aboutLeadPClass}>{about.lead}</p>
+        {(about.paragraphs || []).map((text, i) => (
+          <p className={bodyPClass} key={i}>{text}</p>
+        ))}
         <div className={aboutFeaturesClass}>
-          {features.map((feature) => (
+          {(about.features || []).map((feature) => (
             <div className={aboutFeatureClass} key={feature}>
               <span className={aboutFeatureIconWrapClass}>
                 <CheckCircleOutlineIcon className={aboutFeatureIconClass} />
@@ -69,12 +53,14 @@ const About = () => {
             </div>
           ))}
         </div>
-        <div>
-          <a className={btnLargeClass} href="https://api.whatsapp.com/send?phone=918097489471">Get Quote</a>
-        </div>
+        {about.ctaLabel && (
+          <div>
+            <a className={btnLargeClass} href={about.ctaLink}>{about.ctaLabel}</a>
+          </div>
+        )}
       </div>
     </div>
-   </>
+   </div>
   )
 }
 

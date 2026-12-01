@@ -4,7 +4,7 @@ import Gallery from "@/model/Gallery";
 export async function getGalleryImages({ limit } = {}) {
   await connectDatabase();
 
-  let query = Gallery.find().sort({ order: 1, createdAt: 1 });
+  let query = Gallery.find({ status: { $ne: "inactive" } }).sort({ order: 1, createdAt: 1 });
   if (limit) {
     query = query.limit(limit);
   }

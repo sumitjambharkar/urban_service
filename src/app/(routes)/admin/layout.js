@@ -1,10 +1,10 @@
+import AdminShell from "@/admin/AdminShell";
+
 export const metadata = {
-  robots: {
-    index: false,
-    follow: false,
-  },
+  title: "Admin",
+  robots: { index: false, follow: false },
 };
 
 export default function Layout({ children }) {
-  return <>{children}</>;
+  return <AdminShell>{children}</AdminShell>;
 }

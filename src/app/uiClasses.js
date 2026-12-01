@@ -4,48 +4,51 @@
 // stay visually consistent without duplicating long class strings everywhere.
 
 export const btnClass =
-  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-gold bg-gold px-7 py-[13px] text-[15px] font-bold tracking-[0.2px] text-navy-deep no-underline transition-all duration-[250ms] ease-in-out hover:-translate-y-px hover:border-gold-dark hover:bg-gold-dark hover:text-white hover:shadow-s";
+  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold to-gold-dark px-7 py-[13px] text-[15px] font-bold tracking-[0.2px] text-white no-underline shadow-[0_8px_20px_-6px_rgba(169,129,47,0.55)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_14px_26px_-8px_rgba(169,129,47,0.65)]";
 
 export const btnLargeClass =
-  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-gold bg-gold px-8 py-3.5 text-base font-bold leading-none tracking-[0.2px] text-navy-deep no-underline transition-all duration-[250ms] ease-in-out hover:-translate-y-px hover:border-gold-dark hover:bg-gold-dark hover:text-white hover:shadow-s";
+  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold to-gold-dark px-8 py-3.5 text-base font-bold leading-none tracking-[0.2px] text-white no-underline shadow-[0_8px_20px_-6px_rgba(169,129,47,0.55)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_14px_26px_-8px_rgba(169,129,47,0.65)]";
 
 export const btnOutlineClass =
-  "inline-flex items-center gap-2 rounded-full border-[1.5px] border-white bg-transparent px-[26px] py-3 text-[15px] font-bold text-white no-underline transition-all duration-[250ms] ease-in-out hover:-translate-y-px hover:bg-white/[0.12]";
+  "inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-[26px] py-3 text-[15px] font-bold text-white no-underline backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-white hover:bg-white/20";
 
 // Section heading helpers
-export const subTitleClass = "text-[13px] font-bold uppercase tracking-[2px] text-gold-dark";
+export const subTitleClass =
+  "inline-flex items-center rounded-full bg-gold/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[2px] text-gold-dark";
 
 export const hnyTitleClass = "my-2.5 mb-4 text-[32px] font-bold leading-[1.25] text-navy";
 
 export const sectionTitleClass =
-  "relative mb-2 mt-14 text-center text-[34px] font-bold leading-[1.2] text-navy after:mx-auto after:mt-3.5 after:block after:h-[3px] after:w-14 after:rounded-[3px] after:bg-gold after:content-['']";
+  "relative mb-3 mt-[var(--section-y)] text-center font-heading text-[36px] font-bold leading-[1.2] tracking-tight text-navy after:mx-auto after:mt-4 after:block after:h-1 after:w-14 after:rounded-full after:bg-gradient-to-r after:from-gold after:to-gold-light after:content-[''] max-md:text-[28px]";
 
 // Services grid
-export const servicePageClass = "flex w-full justify-center px-6 py-3 pb-12";
+export const servicePageClass = "flex w-full justify-center px-6 py-6 pb-[var(--section-y)]";
 export const serviceBoxClass =
-  "grid w-full max-w-container grid-cols-4 gap-6 max-xl:grid-cols-2 max-sm:grid-cols-1";
+  "grid w-full max-w-container grid-cols-[repeat(var(--svc-cols),minmax(0,1fr))] gap-6 max-xl:grid-cols-2 max-sm:grid-cols-1";
 export const featuresServiceClass =
-  "flex h-full cursor-pointer flex-col items-center gap-1.5 rounded-m border border-border bg-white px-[22px] py-[38px] text-center shadow-s transition-all duration-[250ms] ease-in-out hover:-translate-y-1.5 hover:border-gold hover:shadow-m";
+  "relative flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-border/70 bg-white p-7 shadow-s transition-all duration-300 ease-out before:absolute before:inset-x-0 before:top-0 before:h-1 before:origin-left before:scale-x-0 before:bg-gradient-to-r before:from-gold before:to-gold-light before:transition-transform before:duration-300 before:content-[''] hover:-translate-y-2 hover:border-gold/40 hover:shadow-m hover:before:scale-x-100";
 export const featuresServiceImgClass =
-  "mb-2 h-20 w-20 rounded-full bg-cream object-contain p-4 shadow-s transition-all duration-[250ms] ease-in-out group-hover:bg-gold group-hover:shadow-m";
+  "mb-5 h-16 w-16 rounded-2xl bg-gradient-to-br from-cream to-gold/20 object-contain p-3.5 ring-1 ring-gold/20 transition-all duration-300 group-hover:scale-110 group-hover:from-gold/20 group-hover:to-gold/40";
 export const featuresServiceTitleClass =
-  "flex min-h-[52px] items-center justify-center font-body text-[17px] font-bold leading-snug text-navy line-clamp-2";
-export const featuresServiceTextClass = "line-clamp-2 min-h-[40px] text-sm leading-normal text-ink-soft";
+  "font-heading text-xl font-bold leading-snug text-navy line-clamp-2";
+export const featuresServiceTextClass =
+  "mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-ink-soft";
 
 // About
 export const aboutClass =
-  "mx-auto flex max-w-container flex-wrap items-center justify-center gap-x-[60px] gap-y-8 bg-white px-[6vw] py-6 pb-20 max-md:px-[22px] max-md:pb-[60px]";
+  "mx-auto flex max-w-container flex-wrap items-center justify-center gap-x-[60px] gap-y-8 px-[6vw] py-6 pb-[var(--section-y)] max-md:px-[22px]";
 export const aboutImgWrapClass = "relative w-[420px] flex-1 basis-[380px]";
 export const aboutImgFrameClass =
-  "absolute -bottom-4 -right-4 -z-10 h-full w-full rounded-l border-2 border-gold/40 max-md:-bottom-3 max-md:-right-3";
-export const aboutImgInnerClass = "relative w-full rounded-l shadow-m";
+  "absolute -bottom-4 -right-4 -z-10 h-full w-full rounded-3xl bg-gradient-to-br from-gold/25 to-transparent max-md:-bottom-3 max-md:-right-3";
+export const aboutImgInnerClass =
+  "relative w-full rounded-3xl shadow-l";
 export const aboutLeftClass = "w-[420px] flex-1 basis-[420px] max-md:w-full";
 export const aboutSubTitleRowClass = "mb-1 flex items-center gap-3";
 export const aboutSubTitleRuleClass = "h-[2px] w-9 rounded-full bg-gold";
 export const aboutLeadPClass = "mb-3 text-lg font-semibold leading-[1.6] text-navy";
 export const aboutFeaturesClass = "mt-5 mb-[26px] grid grid-cols-2 gap-3 max-md:grid-cols-1";
 export const aboutFeatureClass =
-  "flex items-center gap-2.5 rounded-m border border-border bg-cream/60 px-3.5 py-2.5 text-sm font-semibold text-ink transition-colors duration-200 hover:border-gold/50 hover:bg-cream";
+  "flex items-center gap-2.5 rounded-xl border border-border/70 bg-white px-3.5 py-3 text-sm font-semibold text-ink shadow-s transition-all duration-200 hover:-translate-y-0.5 hover:border-gold/50";
 export const aboutFeatureIconWrapClass = "flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold-dark";
 export const aboutFeatureIconClass = "!text-[16px]";
 
@@ -55,43 +58,54 @@ export const contactSectionClass =
 export const contactTitleClass = "flex-1 basis-[480px]";
 export const contactBoxRowClass = "flex flex-wrap gap-[18px]";
 export const contactBoxClass =
-  "flex w-[220px] min-h-[150px] cursor-default flex-col items-center justify-center gap-2.5 rounded-m border border-white/[0.14] bg-white/[0.06] p-[18px] text-center backdrop-blur-[2px] transition-all duration-[250ms] ease-in-out hover:-translate-y-1 hover:border-gold hover:bg-white/10";
+  "flex w-[220px] min-h-[150px] cursor-default flex-col items-center justify-center gap-2.5 rounded-2xl border border-white/15 bg-white/[0.07] p-[18px] text-center backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1 hover:border-gold/70 hover:bg-white/[0.12]";
 export const contactFormWrapClass = "flex-1 basis-[380px] max-w-[440px] max-md:max-w-full";
-export const contactFormClass = "flex flex-col justify-center rounded-l bg-white p-8 shadow-l";
+export const contactFormClass =
+  "flex flex-col justify-center rounded-3xl bg-white p-8 shadow-l";
 export const formGroupClass = "flex flex-col gap-1.5";
 export const formGroupLabelClass = "text-[13px] font-semibold text-ink-soft";
 export const formGroupInputClass =
-  "mb-4 h-12 w-full rounded-s border border-border bg-cream px-[18px] text-[15px] text-ink outline-none transition-colors duration-200 focus:border-gold focus:bg-white";
+  "mb-4 h-12 w-full rounded-xl border border-border bg-cream px-[18px] text-[15px] text-ink outline-none transition-all duration-200 focus:border-gold focus:bg-white focus:ring-4 focus:ring-gold/15";
 
 // Gallery
 export const galleryGridClass =
   "mx-auto grid max-w-container grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-5 px-[6vw] py-2 pb-[60px] max-md:grid-cols-[repeat(auto-fit,minmax(200px,1fr))] max-md:px-5 max-md:pb-12";
 export const galleryImageCardClass =
-  "overflow-hidden rounded-m shadow-s transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-m";
-export const galleryImageClass = "h-60 w-full object-cover";
+  "group relative overflow-hidden rounded-2xl shadow-s ring-1 ring-black/5 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-m";
+export const galleryImageClass =
+  "h-64 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110";
 export const galleryEmptyClass = "col-span-full py-10 text-center text-ink-soft";
 
 // Blog / service listing cards
-export const blogSectionClass = "mx-auto max-w-container py-10 pb-[70px]";
+export const blogSectionClass = "mx-auto max-w-container px-6 py-10 pb-[80px]";
 export const blogHeadingClass = "mb-9 text-center text-[34px]";
 export const blogRowClass = "flex flex-wrap justify-center gap-7";
 export const postImageCardClass =
-  "w-[340px] overflow-hidden rounded-m border border-border bg-white shadow-s transition-all duration-[250ms] ease-in-out hover:-translate-y-1.5 hover:shadow-m max-md:w-full max-md:max-w-[380px]";
-export const postImageHeaderClass = "relative h-[200px] overflow-hidden";
-export const postImageClass = "h-full w-full object-cover transition-transform duration-[400ms] ease-in-out hover:scale-[1.06]";
-export const postBodyClass = "px-[18px] pb-2 pt-[18px]";
-export const postBodyLinkClass = "text-lg font-bold text-navy no-underline hover:text-gold-dark";
-export const blogActionsClass = "flex gap-5 px-[18px] pb-[18px] pt-1";
-export const blogActionLinkClass = "text-[13px] font-bold uppercase tracking-[0.4px] text-gold-dark no-underline";
+  "group flex w-[340px] flex-col overflow-hidden rounded-2xl border border-border/70 bg-white shadow-s transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-m max-md:w-full max-md:max-w-[380px]";
+export const postImageHeaderClass =
+  "relative block h-[210px] overflow-hidden bg-cream after:absolute after:inset-0 after:bg-gradient-to-t after:from-navy-deep/40 after:to-transparent after:content-['']";
+export const postImageClass =
+  "h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110";
+export const postBodyClass =
+  "flex flex-1 flex-col gap-1.5 px-5 pb-2 pt-5 text-sm leading-relaxed text-ink-soft";
+export const postBodyLinkClass =
+  "font-heading text-lg font-bold leading-snug text-navy no-underline transition-colors hover:text-gold-dark";
+export const blogActionsClass =
+  "flex items-center gap-1 px-5 pb-5 pt-2";
+export const blogActionLinkClass =
+  "inline-flex items-center gap-1 text-[13px] font-bold uppercase tracking-[0.6px] text-gold-dark no-underline transition-all hover:gap-2";
 
 export const singlePostClass = "mx-auto max-w-container bg-no-repeat bg-[length:100%_100%] px-[6vw] py-12";
 export const singleDetailsClass = "py-3";
-export const singleTitleClass = "text-[32px] font-bold text-navy";
-export const singlePostCardClass = "rounded-l border border-border bg-white p-6 shadow-m";
+export const singleTitleClass =
+  "font-heading text-[36px] font-bold leading-tight text-navy max-md:text-[28px]";
+export const singlePostCardClass =
+  "rounded-3xl border border-border/70 bg-white p-8 shadow-m max-md:p-5";
 
 // Login
 export const loginWrapClass = "flex flex-1 w-full items-center justify-center bg-cream px-6 py-[60px]";
-export const loginFormWrapClass = "w-full max-w-[420px] overflow-hidden rounded-l border border-border bg-white shadow-l";
+export const loginFormWrapClass =
+  "w-full max-w-[420px] overflow-hidden rounded-3xl border border-border/70 bg-white shadow-l";
 export const loginFormClass = "flex flex-col justify-center gap-4 px-9 pb-6 pt-11";
 export const loginInputClass =
   "w-full rounded-s border border-border bg-cream px-4 py-3.5 text-[15px] text-ink transition-colors duration-200 outline-none focus:border-gold";
@@ -116,20 +130,24 @@ export const breadcrumbClass = "mb-5 text-sm text-ink-soft";
 export const breadcrumbLinkClass = "text-ink-soft no-underline";
 export const breadcrumbCurrentClass = "text-navy";
 export const productDetailClass =
-  "mx-auto my-6 flex max-w-container flex-wrap gap-[34px] rounded-l border border-border bg-white p-7 shadow-s max-md:m-4 max-md:gap-5 max-md:p-5";
-export const productImagesClass = "max-w-[380px] flex-1 basis-[320px] max-md:max-w-full";
-export const mainImageClass = "h-[280px] w-full rounded-m object-cover";
+  "mx-auto my-6 flex max-w-container flex-wrap gap-10 rounded-3xl border border-border/70 bg-white p-8 shadow-m max-md:m-4 max-md:gap-5 max-md:p-5";
+export const productImagesClass =
+  "max-w-[460px] flex-1 basis-[320px] max-md:max-w-full";
+export const mainImageClass =
+  "h-[340px] w-full rounded-2xl object-cover shadow-s";
 export const thumbnailImagesClass = "mt-2.5 flex gap-2.5";
 export const thumbnailImageClass = "h-[60px] w-[60px] cursor-pointer rounded-s border border-border object-cover";
 export const productInfoClass = "flex-1 basis-[380px] pb-1";
 export const productInfoTitleClass = "mb-3 text-[25px] leading-[1.3] text-navy max-md:text-[21px]";
 export const skuClass = "text-[15px] text-ink-soft";
-export const priceClass = "mb-3.5 inline-block rounded-full border border-border bg-cream px-[18px] py-2 text-xl font-bold text-navy-deep";
+export const priceClass =
+  "mb-4 inline-block rounded-full bg-gradient-to-r from-gold/15 to-gold-light/30 px-5 py-2 text-xl font-bold text-navy-deep ring-1 ring-gold/30";
 export const paymentInfoClass = "text-sm text-ink-soft";
 export const paymentInfoLinkClass = "text-navy no-underline";
 export const actionsWrapperClass = "mb-[18px] flex border-b border-border pb-[22px]";
 export const actionsRowClass = "flex flex-wrap gap-3";
-export const addToCartClass = "rounded-full bg-gold px-6 py-3 text-[15px] font-bold text-navy-deep transition-colors duration-200 hover:bg-gold-dark hover:text-white";
+export const addToCartClass =
+  "inline-flex items-center rounded-full bg-gradient-to-r from-gold to-gold-dark px-6 py-3 text-[15px] font-bold text-white shadow-s transition-all duration-300 hover:-translate-y-0.5 hover:shadow-m [&_a]:text-white [&_a]:no-underline";
 export const buyNowClass = "rounded-full bg-navy px-6 py-3 text-[15px] font-bold text-white transition-colors duration-200 hover:bg-navy-2";
 export const additionalInfoClass = "mt-1 text-sm";
 export const tabsClass = "mt-5 border-b border-border";
@@ -187,3 +205,9 @@ export const adminPackageTextareaClass =
 export const adminPackageCheckboxRowClass = "flex items-center gap-2 text-sm font-semibold text-ink-soft";
 export const adminPackageCardImgClass = "h-14 w-14 shrink-0 rounded-m object-cover";
 export const adminPackageBackLinkClass = "mb-4 inline-block text-sm font-bold text-gold-dark no-underline hover:text-navy";
+
+// Shared modern-UI helpers
+export const eyebrowClass = subTitleClass;
+export const sectionIntroClass = "mx-auto mb-10 max-w-[640px] text-center text-base leading-relaxed text-ink-soft";
+export const cardArrowClass = "mt-5 inline-flex items-center gap-1 text-sm font-bold text-gold-dark transition-all duration-300 group-hover:gap-2.5";
+export const priceBadgeClass = "absolute bottom-3 left-3 z-10 rounded-full bg-white/95 px-3.5 py-1 text-sm font-bold text-navy-deep shadow-s backdrop-blur";

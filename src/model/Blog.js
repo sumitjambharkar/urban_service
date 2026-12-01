@@ -1,26 +1,9 @@
-import mongoose, {Schema} from "mongoose";
+import mongoose, { Schema } from "mongoose";
+import { contentFields } from "./contentFields";
 
-const blogSchema = new Schema({
-    name: {
-      type: String,
-    },
-    slug: {
-      type:String,
-    },
-    content: {
-      type: String,
-    },
-    seoTitle : {
-      type:String,
-    },
-    seoDescription: {
-      type: String,
-    },
-    image : {
-      type: String,
-    },
-  },{timestamps:true});
+// "Posts". `name` is the post title (kept for backwards compatibility).
+const blogSchema = new Schema(contentFields, { timestamps: true });
 
-const Blog = mongoose.models.Blog || mongoose.model("Blog",blogSchema);
+const Blog = mongoose.models.Blog || mongoose.model("Blog", blogSchema);
 
-export default Blog
+export default Blog;
