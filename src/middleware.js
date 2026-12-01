@@ -37,7 +37,9 @@ export async function middleware(request) {
   const token = request.cookies.get("refreshToken")?.value || "";
 
   if (publicPath && token) {
-    const redirectTo = request.nextUrl.searchParams.get("redirect") || "/admin";
+    const wanted = request.nextUrl.searchParams.get("redirect") || "";
+    // only same-site paths (blocks //evil.com and absolute URLs)
+    const redirectTo = /^\/(?!\/)/.test(wanted) && !wanted.includes("\\") ? wanted : "/admin";
     return NextResponse.redirect(new URL(redirectTo, request.url));
   }
   if (!publicPath && !token) {
